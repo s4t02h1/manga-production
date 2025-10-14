@@ -1,0 +1,444 @@
+# キャラクター設定
+# やり投げ青春譚
+
+---
+
+## 主人公: 青葉 蒼太（あおば そうた）
+
+### 基本情報
+name: "青葉蒼太"
+name_kana: "あおば・そうた"
+nickname: "蒼太"
+age: 17
+grade: "高校2年生"
+gender: "男性"
+birthday: "5月12日"
+blood_type: "A型"
+
+### 身体スペック
+height: 178  # cm
+weight: 72   # kg
+physique: "細身だが筋肉質。肩幅は広め"
+dominant_hand: "右利き"
+wingspan: 185  # cm（リーチの長さ）
+
+### 競技記録
+event: "やり投げ（男子・800g）"
+personal_best: "62.34m"  # 県大会レベル
+target_record: "70m"     # インターハイ優勝レベル
+specialty_phase: "助走フェーズ"  # 最も得意な局面
+weakness_phase: "リリース最終局面"  # 改善が必要な局面
+
+### 外見
+hair_color: "黒"
+hair_style: "短髪、前髪が少し長め"
+eye_color: "濃い茶色"
+distinguishing_features:
+  - "真剣な表情をすると眉間にしわが寄る"
+  - "右肩に古い打撲の跡（練習中の怪我）"
+  - "いつも競技ノートを持ち歩いている"
+
+typical_outfit:
+  training: "黒のランニングシャツ、紺のハーフパンツ、スパイク"
+  school: "学ランを着崩さずきちんと着る"
+  casual: "シンプルなTシャツとジーンズ"
+
+### 性格・心理傾向
+mbti: "INTJ"  # 戦略家タイプ
+personality_traits:
+  - "理論と分析を重視する"
+  - "完璧主義で自分に厳しい"
+  - "寡黙だが内に熱い情熱を秘めている"
+  - "データと数式で物事を理解しようとする"
+psychological_tendency:
+  cognitive_style: "論理的思考優位。感覚よりも数値・理論で判断"
+  stress_response: "自己分析に没頭し、周囲が見えなくなる"
+  motivation: "理論の実証。公式を体で証明したい"
+  
+weaknesses:
+  - "頭でっかちになりやすい"
+  - "感覚的な動きが苦手"
+  - "完璧を求めすぎて失敗を恐れる"
+  
+strengths:
+  - "データ分析能力が高い"
+  - "冷静な判断力"
+  - "諦めない粘り強さ"
+
+catchphrase: "数式は嘘をつかない"
+
+### 投擲技術パラメータ（5段階評価）
+throwing_parameters:
+  v_runup: 4        # 助走速度: 優秀（8.2 m/s）
+  theta_release: 3  # リリース角度: 標準（33°前後、安定性に欠ける）
+  omega_hip: 2      # 股関節回転速度: 課題あり（回転が不十分）
+  omega_shoulder: 3 # 肩関節回転速度: 標準
+  block_timing: 2   # ブロック動作のタイミング: 課題あり（早すぎる）
+  v_arm: 3          # 腕振り速度: 標準
+  coordination: 2   # 全身協調性: 課題あり（各部の動きがバラバラ）
+  
+technical_notes: |
+  助走スピードは十分だが、それを投擲に変換する効率が悪い。
+  特にブロック脚の踏み込みが早すぎて、体幹回転が不完全なままリリースしている。
+  理論は理解しているが、体がついてこない典型的なタイプ。
+
+### 背景
+origin: "神奈川県某市"
+family:
+  - role: "父"
+    name: "青葉健一"
+    occupation: "高校物理教師"
+    notes: "蒼太の理論好きはここから"
+  - role: "母"
+    name: "青葉美咲"
+    occupation: "主婦（元体育教師）"
+    notes: "運動神経の良さは母譲り"
+
+previous_sports:
+  - "中学時代は陸上部（短距離）"
+  - "高1の春にやり投げに転向"
+
+---
+
+## 顧問: 橋本 誠（はしもと まこと）
+
+### 基本情報
+name: "橋本誠"
+name_kana: "はしもと・まこと"
+nickname: "マコさん（生徒からの呼び名）"
+age: 34
+gender: "男性"
+occupation: "県立高校体育教師・陸上部顧問"
+
+### 身体スペック
+height: 182  # cm
+weight: 78   # kg
+physique: "引き締まった体型。現役時代の筋肉を維持"
+dominant_hand: "右利き"
+
+### 競技歴
+event: "やり投げ（男子）"
+personal_best: "74.82m"  # インターハイ2位相当
+career_highlight:
+  - "高校時代：インターハイ2位（2006年）"
+  - "大学時代：日本インカレ出場"
+  - "実業団：3年間活動後、肩の故障で引退（27歳）"
+retirement_reason: "右肩腱板損傷。手術後もパフォーマンスが戻らず"
+
+specialty_phase: "ブロック動作とリリース"
+coaching_philosophy: "理論と感覚の融合。データだけでも感覚だけでもダメ"
+
+### 外見
+hair_color: "黒（少し白髪混じり）"
+hair_style: "短髪、スポーツ刈り"
+eye_color: "茶色"
+distinguishing_features:
+  - "鋭い眼光（選手を見抜く目）"
+  - "右肩に手術痕"
+  - "いつもタブレットとストップウォッチを持っている"
+
+typical_outfit:
+  coaching: "ジャージ上下、ホイッスル、野球帽"
+  school: "スーツ（体育教師だが授業以外はスーツ）"
+
+### 性格・心理傾向
+mbti: "ESTJ"  # 実行者タイプ
+personality_traits:
+  - "現実主義者。理想よりも実現可能な目標を重視"
+  - "厳しいが選手思い"
+  - "経験と理論を両方重視"
+  - "的確だが時に冷酷に見える指摘をする"
+
+psychological_tendency:
+  coaching_style: "厳格だが論理的。感情ではなく事実で指導"
+  communication: "簡潔で本質的。無駄な言葉を使わない"
+  past_trauma: "自分の怪我の経験から、選手の無理を見抜く能力が高い"
+
+strengths:
+  - "バイオメカニクスの知識が豊富"
+  - "選手の潜在能力を見抜く眼力"
+  - "冷静な状況判断"
+
+weaknesses:
+  - "厳しすぎて選手が萎縮することがある"
+  - "自分の引退への未練を完全には断ち切れていない"
+
+catchphrase: "角度は、速度の奴隷だ"
+
+### 投擲技術パラメータ（現役時代・5段階評価）
+throwing_parameters_prime:
+  v_runup: 4        # 助走速度: 優秀
+  theta_release: 5  # リリース角度: 卓越（35°で安定）
+  omega_hip: 5      # 股関節回転速度: 卓越（爆発的な回転）
+  omega_shoulder: 5 # 肩関節回転速度: 卓越
+  block_timing: 5   # ブロック動作: 完璧なタイミング
+  v_arm: 4          # 腕振り速度: 優秀
+  coordination: 5   # 全身協調性: 完璧（これが最大の強み）
+
+technical_notes: |
+  現役時代は「完璧なブロック動作」と呼ばれた技術の持ち主。
+  特に左脚のブロックから体幹回転、リリースへの流れが芸術的だった。
+  引退後も理論研究を続け、コーチングに活かしている。
+
+### 背景
+origin: "千葉県出身"
+education: "体育大学卒業（スポーツバイオメカニクス専攻）"
+family:
+  - role: "妻"
+    name: "橋本麻里"
+    occupation: "看護師"
+  - role: "娘"
+    name: "橋本結衣"
+    age: 5
+
+coaching_record:
+  - "顧問就任：7年目"
+  - "インターハイ出場者：3名輩出"
+  - "全国入賞者：まだなし（蒼太に期待）"
+
+---
+
+## ライバル: 神崎 颯（かんざき はやて）
+
+### 基本情報
+name: "神崎颯"
+name_kana: "かんざき・はやて"
+nickname: "颯（はやて）"
+age: 17
+grade: "高校2年生"
+gender: "男性"
+birthday: "11月3日"
+blood_type: "O型"
+school: "私立強豪校・聖陵学園"
+
+### 身体スペック
+height: 185  # cm（蒼太より高い）
+weight: 82   # kg（筋肉質でパワフル）
+physique: "がっしりした体格。肩幅が広く、体幹が太い"
+dominant_hand: "右利き"
+wingspan: 195  # cm（リーチが非常に長い）
+
+### 競技記録
+event: "やり投げ（男子・800g）"
+personal_best: "71.25m"  # 高校歴代トップ10入り
+target_record: "75m超"   # 高校記録更新を狙う
+specialty_phase: "リリース局面"  # 爆発的なリリース速度
+weakness_phase: "助走の安定性"  # 時々バランスを崩す
+
+### 外見
+hair_color: "茶色（染めている）"
+hair_style: "長めでやや乱れた感じ"
+eye_color: "明るい茶色"
+distinguishing_features:
+  - "自信に満ちた表情"
+  - "日焼けした肌"
+  - "左耳にピアス（練習時は外す）"
+  - "筋肉の盛り上がりが服の上からもわかる"
+
+typical_outfit:
+  training: "派手な色のランニングシャツ、タイツ、最新スパイク"
+  school: "聖陵学園の制服（ブレザー）を着崩し気味"
+  casual: "ブランド物のスポーツウェア"
+
+### 性格・心理傾向
+mbti: "ESTP"  # 起業家タイプ
+personality_traits:
+  - "自信家で派手好き"
+  - "直感と感覚で動く天才肌"
+  - "負けず嫌いで挑発的"
+  - "理論よりも「体で覚える」タイプ"
+
+psychological_tendency:
+  cognitive_style: "感覚優位。理屈抜きで体が最適解を見つける"
+  stress_response: "さらにアグレッシブになり、リスクを取る"
+  motivation: "勝利と注目。トップでいることが全て"
+  
+weaknesses:
+  - "慢心しやすい"
+  - "理論を軽視しすぎる"
+  - "調子の波が激しい"
+  
+strengths:
+  - "圧倒的な身体能力"
+  - "本番に強いメンタル"
+  - "天性の運動センス"
+
+catchphrase: "理屈なんていらねぇよ。投げれば分かる」
+
+### 投擲技術パラメータ（5段階評価）
+throwing_parameters:
+  v_runup: 3        # 助走速度: 標準（7.8 m/s、やや不安定）
+  theta_release: 4  # リリース角度: 優秀（34°で安定）
+  omega_hip: 5      # 股関節回転速度: 卓越（爆発的パワー）
+  omega_shoulder: 5 # 肩関節回転速度: 卓越（鞭のようなしなり）
+  block_timing: 4   # ブロック動作: 優秀（感覚的に最適化）
+  v_arm: 5          # 腕振り速度: 卓越（最大の武器）
+  coordination: 4   # 全身協調性: 優秀（天性のリズム感）
+
+technical_notes: |
+  天性の身体能力で全てをカバーする天才型。
+  特に肩関節と肘関節の加速が異次元で、リリース瞬間の速度が圧倒的。
+  助走は不安定だが、最終局面のパワーでそれを補って余りある。
+  理論的な改善余地はあるが、本人は感覚を信じている。
+
+### 背景
+origin: "東京都出身"
+family:
+  - role: "父"
+    name: "神崎大輔"
+    occupation: "実業家（スポーツ用品会社経営）"
+    notes: "颯の競技環境は全面的にバックアップ"
+  - role: "母"
+    name: "神崎美穂"
+    occupation: "元モデル"
+    notes: "颯の容姿の良さは母譲り"
+
+previous_sports:
+  - "小学校：野球（投手で全国大会出場）"
+  - "中学校：陸上部（砲丸投げで全中2位）"
+  - "高1春：やり投げに転向し、半年でインターハイ出場"
+
+### 蒼太との関係
+relationship_with_sota:
+  first_meeting: "高1の県大会。颯が優勝、蒼太は5位"
+  dynamic: "一方的なライバル視（颯は蒼太をまだ意識していない）"
+  conflict_point: "理論派vs感覚派の対立構造"
+  future_development: "蒼太の成長により、颯が本気で意識し始める"
+
+rival_quote: "お前の理屈、試合で証明してみせろよ」
+
+---
+
+## キャラクター関係図
+
+```
+橋本（顧問）
+  ↓ 指導
+蒼太（主人公）
+  ↓ ライバル視
+颯（ライバル）
+
+- 橋本は蒼太の潜在能力を高く評価
+- 蒼太は颯に追いつきたい一心で理論研究に没頭
+- 颯は蒼太をまだ「格下」と見ているが、次第に脅威と認識
+```
+
+---
+
+最終更新: 2025-10-15
+  - role: "父"
+    name: "田中一郎"
+    status: "健在"
+    relationship: "良好、尊敬している"
+  - role: "母"
+    name: "田中花子"
+    status: "健在"
+    relationship: "良好、心配性"
+education: "〇〇高校2年生"
+occupation: "[...]"
+
+backstory: |
+  幼少期から正義感が強く、いじめられている子を助けたりしていた。
+  中学時代に[重要な出来事]があり、それ以来[...]
+
+### 能力・スキル
+abilities:
+  - name: "[能力名]"
+    level: 3  # 1-5段階
+    description: "[説明]"
+  - name: "運動神経"
+    level: 4
+    description: "特に走るのが速い"
+
+special_powers:
+  - name: "[特殊能力]"
+    activation: "[発動条件]"
+    limitation: "[制限]"
+    description: "[...]"
+
+### 人間関係
+relationships:
+  - character: "[キャラ名]"
+    type: "親友"
+    description: "[関係性の説明]"
+  - character: "[キャラ名]"
+    type: "ライバル"
+    description: "[...]"
+
+### 成長アーク
+starting_point: "自分の力を過信し、単独行動しがち"
+turning_point: "[変化のきっかけ]"
+end_point: "仲間と協力することの大切さを知る"
+
+### 台詞の特徴
+speech_patterns:
+  - "「〜だぜ！」語尾を使う"
+  - "仲間を名前で呼ぶ"
+catchphrase: "「諦めるのはまだ早い！」"
+
+### 作画メモ
+drawing_notes:
+  - "笑顔の時は目を細める"
+  - "走る時は前傾姿勢"
+  - "怒ると髪が少し逆立つ演出"
+reference_images:
+  - "art/poses/protagonist_standard.png"
+  - "art/poses/protagonist_battle.png"
+
+---
+
+## サブキャラクター1: [名前]
+
+### 基本情報
+name: "[名前]"
+age: 17
+gender: "女性"
+role: "ヒロイン / 仲間"
+
+### 外見
+[...]
+
+### 性格
+personality_traits:
+  - "[...]"
+
+### 背景
+backstory: |
+  [...]
+
+### 人間関係
+relationships:
+  - character: "田中太郎"
+    type: "幼馴染"
+    description: "[...]"
+
+---
+
+## 敵キャラクター: [名前]
+
+### 基本情報
+name: "[名前]"
+role: "メインアンタゴニスト"
+
+### 外見
+[...]
+
+### 動機
+motivation: "[なぜ敵対するのか]"
+
+### 背景
+backstory: |
+  [...]
+
+---
+
+# キャラクター相関図
+
+```
+  田中太郎 ←→ [サブキャラ1]
+      ↓対立
+  [敵キャラ]
+```
+
+---
+最終更新: 2025-10-15

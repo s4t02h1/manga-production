@@ -1,0 +1,106 @@
+---
+title: "アート制作パイプライン"
+format:
+  html:
+    code-fold: true
+  pdf: default
+---
+
+# アート制作パイプライン
+
+## 概要
+
+本プロジェクトでは、以下の工程でアート制作を行います:
+
+1. **3Dポーズ作成** (Blender)
+2. **ControlNet入力準備**
+3. **AI補助生成** (Stable Diffusion)
+4. **作画** (Krita)
+5. **仕上げ**
+
+---
+
+## 1. Blenderでのポーズ作成
+
+### 手順
+
+1. キャラクターリグを読み込む
+2. 各シーンに応じたポーズを設定
+3. カメラアングルを調整
+4. レンダリング（PNG出力）
+
+### 出力先
+
+- `art/poses/` - ポーズレンダリング画像
+- `art/controlnet_inputs/` - ControlNet用の下地
+
+### Pythonスクリプト例
+
+```python
+import bpy
+
+# シーンのレンダリング設定
+bpy.context.scene.render.filepath = "//renders/pose_001.png"
+bpy.context.scene.render.image_settings.file_format = 'PNG'
+
+# レンダリング実行
+bpy.ops.render.render(write_still=True)
+```
+
+---
+
+## 2. ControlNetでの背景生成
+
+### 使用モデル
+
+- **ControlNet OpenPose**: キャラクターポーズ検出
+- **ControlNet Depth**: 奥行き情報から背景生成
+
+### ワークフロー
+
+1. Blenderで出力した画像をOpenPose処理
+2. Stable Diffusionでプロンプト指定
+3. 生成画像を `art/renders/` に保存
+
+---
+
+## 3. Kritaでの作画
+
+### レイヤー構成
+
+| レイヤー | 用途 |
+|---------|------|
+| 仕上げ | ハイライト・影 |
+| トーン | スクリーントーン |
+| ペン入れ | 主線 |
+|下描き | ラフ |
+| 参考 | 3Dポーズ・背景 |
+
+### ブラシ推奨設定
+
+- **ペン入れ**: G-pen, サイズ3-5px
+- **トーン**: スクリーントーン60L, 10%
+- **塗り**: 水彩ブラシ
+
+---
+
+## 4. 品質チェック
+
+### チェック項目
+
+- [ ] 主線が明瞭か
+- [ ] トーンのモアレがないか
+- [ ] 解像度が600dpi以上か
+- [ ] 裁ち落としが適切か
+
+---
+
+## 参考資料
+
+- [Blender Manual](https://docs.blender.org/)
+- [Krita Tutorials](https://docs.krita.org/)
+- [ControlNet GitHub](https://github.com/lllyasviel/ControlNet)
+
+---
+
+*最終更新: 2025-10-15*

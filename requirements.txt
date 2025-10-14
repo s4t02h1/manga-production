@@ -1,0 +1,45 @@
+# Python Dependencies for Manga Production Environment
+# やり投げ青春譚 制作環境
+
+# ====================================
+# Core Dependencies
+# ====================================
+pyyaml>=6.0
+numpy>=1.24.0
+
+# ====================================
+# Pose Extraction (tools/pose_extract.py)
+# ====================================
+mediapipe>=0.10.0
+opencv-python>=4.8.0
+
+# ====================================
+# Jupyter Notebook (optional)
+# ====================================
+jupyter>=1.0.0
+notebook>=7.0.0
+
+# ====================================
+# Visualization (optional)
+# ====================================
+matplotlib>=3.7.0
+Pillow>=10.0.0
+
+# ====================================
+# Code Quality
+# ====================================
+pre-commit>=3.5.0
+black>=23.12.0
+flake8>=7.0.0
+
+# ====================================
+# Documentation (if generating Python docs)
+# ====================================
+# sphinx>=7.0.0
+# sphinx-rtd-theme>=1.3.0
+
+# ====================================
+# Testing (optional)
+# ====================================
+# pytest>=7.4.0
+# pytest-cov>=4.1.0

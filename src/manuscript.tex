@@ -1,0 +1,264 @@
+% LuaLaTeX + jlreq での和文原稿テンプレート
+% やり投げ青春譚
+\documentclass[
+  paper=a5,
+  fontsize=10pt,
+  line_length=38zw,
+  number_of_lines=38,
+  twoside=true,
+  openany
+]{jlreq}
+
+% 日本語組版
+\usepackage{luatexja}
+\usepackage{luatexja-fontspec}
+
+% 数式
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{physics}
+\usepackage{siunitx}
+
+% 図版
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{angles,quotes,calc}
+
+% ページレイアウト
+\usepackage{geometry}
+\geometry{
+  top=20mm,
+  bottom=20mm,
+  left=15mm,
+  right=15mm
+}
+
+% ハイパーリンク
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=cyan,
+  citecolor=green,
+  pdftitle={やり投げ青春譚（仮）},
+  pdfauthor={著者名}
+}
+
+% その他
+\usepackage{fancyhdr}
+\usepackage{caption}
+
+% マクロ定義を読み込み
+\input{macros.tex}
+
+% フォント設定（Noto フォント使用）
+\setmainfont{Noto Serif}
+\setsansfont{Noto Sans}
+\setmonofont{Noto Sans Mono}
+\setmainjfont{Noto Serif CJK JP}
+\setsansjfont{Noto Sans CJK JP}
+
+% ヘッダー・フッター
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% siunitx 設定
+\sisetup{
+  detect-all,
+  per-mode=symbol
+}
+
+% タイトル情報
+\title{{\LARGE やり投げ青春譚（仮）}}
+\author{著者名}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\clearpage
+
+%==================================================
+% 序章: 物理と青春
+%==================================================
+\chapter*{序章：投擲の物理学}
+\addcontentsline{toc}{chapter}{序章：投擲の物理学}
+
+\section{やり投げの基本公式}
+
+やり投げの飛距離$R$は、初速度$v_0$、投射角度$\theta$、重力加速度$g$によって以下のように表される：
+
+\begin{equation}
+  R = \frac{v_0^2}{g} \sin(2\theta)
+  \label{eq:range}
+\end{equation}
+
+ここで、
+\begin{itemize}
+  \item $v_0$：リリース時の初速度 \si{\meter\per\second}
+  \item $\theta$：投射角度（水平面との角度）\si{\degree}
+  \item $g$：重力加速度 $\approx \SI{9.8}{\meter\per\second\squared}$
+\end{itemize}
+
+最大飛距離を得るための最適角度は、理想的には$\theta = \SI{45}{\degree}$であるが、
+やり投げでは空気抵抗や揚力の影響により、実際の最適角は$\SI{30}{\degree} \sim \SI{35}{\degree}$となる。
+
+\subsection{リリース速度のモデル}
+
+やりのリリース速度$v_{\text{release}}$は、助走速度$v_{\text{run}}$、腕の振り加速度、
+体幹の回転速度などの複合的な要素から決定される：
+
+\begin{equation}
+  v_{\text{release}} = f(v_{\text{run}}, \omega_{\text{body}}, a_{\text{arm}}, \theta_{\text{release}})
+  \label{eq:release_velocity}
+\end{equation}
+
+ここで、
+\begin{align}
+  v_{\text{run}} &: \text{助走速度} \quad [\si{\meter\per\second}] \\
+  \omega_{\text{body}} &: \text{体幹回転角速度} \quad [\si{\radian\per\second}] \\
+  a_{\text{arm}} &: \text{腕の加速度} \quad [\si{\meter\per\second\squared}] \\
+  \theta_{\text{release}} &: \text{リリース角度} \quad [\si{\degree}]
+\end{align}
+
+簡易的なモデルとして、線形結合を仮定すると：
+
+\begin{equation}
+  v_{\text{release}} \approx \alpha v_{\text{run}} + \beta \omega_{\text{body}} L_{\text{arm}} + \gamma \sqrt{a_{\text{arm}} \cdot d}
+  \label{eq:linear_model}
+\end{equation}
+
+ここで、$\alpha, \beta, \gamma$は各要素の寄与率を表す係数、
+$L_{\text{arm}}$は腕の長さ、$d$は加速距離である。
+
+\subsection{エネルギー変換}
+
+投擲動作におけるエネルギー変換は以下のように表される：
+
+\begin{equation}
+  E_{\text{kinetic, javelin}} = \eta \cdot (E_{\text{run}} + E_{\text{rotation}} + E_{\text{muscle}})
+\end{equation}
+
+ここで$\eta$はエネルギー変換効率（通常$0.4 \sim 0.6$）であり、
+運動エネルギーは次のように計算される：
+
+\begin{equation}
+  E_{\text{kinetic}} = \frac{1}{2} m v^2
+\end{equation}
+
+やりの質量を$m = \SI{800}{\gram}$、リリース速度を$v = \SI{30}{\meter\per\second}$とすると、
+
+\begin{equation}
+  E_{\text{kinetic}} = \frac{1}{2} \times \SI{0.8}{\kilogram} \times (\SI{30}{\meter\per\second})^2 = \SI{360}{\joule}
+\end{equation}
+
+\section{青春と軌跡}
+
+物理法則は冷徹だが、その中で人は懸命に戦う。
+やり投げの軌跡は、重力と空気抵抗に逆らいながらも、
+選手の情熱と努力によって描かれる放物線である。
+
+本稿では、高校陸上部のやり投げ選手たちが、
+物理の壁と自分自身の限界に挑む青春の物語を綴る。
+
+%==================================================
+% 第一章
+%==================================================
+\chapter{春の出会い}
+
+\section{新入部員}
+
+桜が舞う4月、県立高校の陸上部に一人の少年が訪れた。
+
+「やり投げ、やりたいんです」
+
+その言葉は、部室に静かな驚きを呼んだ。
+やり投げは陸上競技の中でも地味で、
+選手も少なく、指導者も限られている種目だからだ。
+
+しかし少年の瞳には、確かな決意が宿っていた。
+
+\section{最初の投擲}
+
+初めてやりを握った日のことを、少年は一生忘れないだろう。
+
+重さ約\SI{800}{\gram}の金属の槍は、
+思ったより軽く、しかし確かな存在感があった。
+
+「まずは\SI{20}{\meter}を目指そう」
+
+先輩の言葉に、少年は頷いた。
+物理の教科書で学んだ放物線が、今まさに自分の手から生まれようとしている。
+
+初速度$v_0$を上げ、最適角$\theta$を見つけ、
+やりの揚力を最大化する――
+
+頭の中で公式\eqref{eq:range}が回転する。
+
+\begin{equation*}
+  R = \frac{v_0^2}{g} \sin(2\theta)
+\end{equation*}
+
+助走をつけ、腕を振り上げ、
+全身の力を込めてやりを放った。
+
+やりは空を切り、弧を描き――
+
+\SI{18}{\meter}。
+
+「おお、初めてにしてはいいじゃないか！」
+
+先輩の言葉に、少年は小さく笑った。
+これが、やり投げとの長い旅の始まりだった。
+
+%==================================================
+% 第二章以降は執筆中...
+%==================================================
+
+\chapter{夏の特訓}
+\section{基礎体力づくり}
+[執筆予定]
+
+\chapter{秋の大会}
+\section{初めての公式戦}
+[執筆予定]
+
+\chapter{冬の挫折}
+\section{怪我と停滞}
+[執筆予定]
+
+\chapter{春、再び}
+\section{復活と成長}
+[執筆予定]
+
+%==================================================
+% 付録
+%==================================================
+\appendix
+
+\chapter{やり投げの技術解説}
+
+\section{投擲フォーム}
+[技術的な解説を追加予定]
+
+\section{トレーニング方法}
+[トレーニングメニューを追加予定]
+
+%==================================================
+% 参考文献
+%==================================================
+\chapter*{参考文献}
+\addcontentsline{toc}{chapter}{参考文献}
+
+\begin{itemize}
+  \item 日本陸上競技連盟 (2023)『陸上競技指導教本』
+  \item Bartlett, R. (2007) \textit{Introduction to Sports Biomechanics}
+  \item 物理学会編 (2020)『スポーツ物理学入門』
+\end{itemize}
+
+\end{document}

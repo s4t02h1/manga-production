@@ -1,0 +1,249 @@
+% ====================================
+% マクロ定義ファイル: macros.tex
+% やり投げ青春譚用のLaTeXマクロ
+% ====================================
+
+% ====================================
+% 物理量の記号（ベクトル・スカラー）
+% ====================================
+
+% 速度関連
+\newcommand{\vcom}{\vec{v}_{\mathrm{COM}}}           % 重心速度ベクトル
+\newcommand{\vrelease}{\vec{v}_0}                    % リリース速度ベクトル
+\newcommand{\vrun}{v_{\mathrm{run}}}                 % 助走速度
+\newcommand{\varm}{v_{\mathrm{arm}}}                 % 腕振り速度
+\newcommand{\vrot}{v_{\mathrm{rotation}}}            % 体幹回転速度
+\newcommand{\vfinal}{v_{\mathrm{final}}}             % 最終速度（着地時）
+\newcommand{\vzero}{v_0}                             % 初速度（スカラー）
+
+% 角度・角速度
+\newcommand{\thetar}{\theta_{\mathrm{release}}}      % リリース角度
+\newcommand{\thetaopt}{\theta_{\mathrm{opt}}}        % 最適角度
+\newcommand{\alphaa}{\alpha_{\mathrm{attack}}}       % 迎角（angle of attack）
+\newcommand{\omegahip}{\omega_{\mathrm{hip}}}        % 股関節角速度
+\newcommand{\omegashoulder}{\omega_{\mathrm{shoulder}}} % 肩関節角速度
+\newcommand{\omegaelbow}{\omega_{\mathrm{elbow}}}    % 肘関節角速度
+
+% 力・トルク・エネルギー
+\newcommand{\Fground}{F_{\mathrm{ground}}}           % 地面反力
+\newcommand{\Fdrag}{F_{\mathrm{drag}}}               % 空気抵抗
+\newcommand{\Flift}{F_{\mathrm{lift}}}               % 揚力
+\newcommand{\torquejoint}{\tau_{\mathrm{joint}}}     % 関節トルク
+\newcommand{\Ekinetic}{E_{\mathrm{kinetic}}}         % 運動エネルギー
+\newcommand{\Eimpact}{E_{\mathrm{impact}}}           % 着地衝撃エネルギー
+
+% 距離・時間
+\newcommand{\Rrange}{R}                              % 飛距離
+\newcommand{\Hmax}{H_{\mathrm{max}}}                 % 最高到達点
+\newcommand{\Ttime}{T}                               % 飛行時間
+
+% 重力加速度（定数）
+\newcommand{\g}{g}                                   % 重力加速度記号
+\newcommand{\gvalue}{\SI{9.8}{\meter\per\second\squared}} % 重力加速度の値
+
+% 質量・密度
+\newcommand{\mjavelin}{m_{\mathrm{javelin}}}         % やりの質量
+\newcommand{\rhoair}{\rho_{\mathrm{air}}}            % 空気密度
+
+% 係数
+\newcommand{\Cd}{C_d}                                % 抗力係数
+\newcommand{\Cl}{C_l}                                % 揚力係数
+
+% ====================================
+% 微分・偏微分演算子
+% ====================================
+\newcommand{\dd}{\mathrm{d}}                         % 微分のd（ローマン体）
+\newcommand{\diff}[2]{\frac{\dd #1}{\dd #2}}        % 常微分 d/dx
+\newcommand{\pdiff}[2]{\frac{\partial #1}{\partial #2}} % 偏微分 ∂/∂x
+
+% ====================================
+% よく使う単位（siunitx ショートカット）
+% ====================================
+% 使用例:
+%   \SI{30}{\mps}       → 30 m/s
+%   \SI{18}{\m}         → 18 m
+%   \SI{800}{\g}        → 800 g
+%   \SI{45}{\degree}    → 45°
+%   \SI{360}{\joule}    → 360 J
+
+\newcommand{\mps}{\meter\per\second}                % m/s
+\newcommand{\mpsq}{\meter\per\second\squared}       % m/s²
+\newcommand{\rps}{\radian\per\second}               % rad/s
+\newcommand{\Nm}{\newton\meter}                     % N·m
+
+% ====================================
+% 数式スニペット：基本的な投擲公式
+% ====================================
+
+% 投擲距離の基本式（空気抵抗なし）
+\newcommand{\rangeformula}{%
+  R = \frac{\vzero^2}{\g} \sin(2\theta)
+}
+
+% 投擲距離の基本式（完全版、ラベル付き）
+\newcommand{\rangeformulaFull}{%
+  \begin{equation}
+    \Rrange = \frac{\vzero^2}{\g} \sin(2\thetar)
+    \label{eq:basic-range}
+  \end{equation}
+}
+
+% 最大飛距離（最適角度 45°）
+\newcommand{\maxrangeformula}{%
+  R_{\max} = \frac{\vzero^2}{\g}
+}
+
+% 放物線軌道の式
+\newcommand{\trajectoryformula}{%
+  y(x) = x \tan(\theta) - \frac{\g x^2}{2\vzero^2 \cos^2(\theta)}
+}
+
+% ====================================
+% 数式スニペット：速度の分解
+% ====================================
+
+% リリース速度の分解（ベクトル和）
+\newcommand{\velocitydecomposition}{%
+  \vrelease = \vec{v}_{\mathrm{run}} + \vec{v}_{\mathrm{arm}} + \vec{v}_{\mathrm{rotation}}
+}
+
+% リリース速度の分解（スカラー近似）
+\newcommand{\velocitydecompositionScalar}{%
+  \vzero \approx \vrun + \varm + \vrot
+}
+
+% ====================================
+% 数式スニペット：エネルギー
+% ====================================
+
+% 運動エネルギー
+\newcommand{\kineticenergyformula}{%
+  \Ekinetic = \frac{1}{2} m v^2
+}
+
+% やりの運動エネルギー（具体例）
+\newcommand{\javelinenergyExample}{%
+  \Ekinetic = \frac{1}{2} \times \SI{0.8}{\kilogram} \times (\SI{30}{\mps})^2 = \SI{360}{\joule}
+}
+
+% ====================================
+% 数式スニペット：空気抵抗と揚力
+% ====================================
+
+% 空気抵抗
+\newcommand{\dragformula}{%
+  \Fdrag = \frac{1}{2} \rhoair v^2 \Cd A
+}
+
+% 揚力
+\newcommand{\liftformula}{%
+  \Flift = \frac{1}{2} \rhoair v^2 \Cl A
+}
+
+% 迎角の定義
+\newcommand{\attackangledef}{%
+  \alphaa = \theta_{\mathrm{javelin}} - \theta_{\mathrm{velocity}}
+}
+
+% ====================================
+% 数式スニペット：ブロック動作モデル
+% ====================================
+
+% ブロック脚による運動量伝達
+\newcommand{\blocklegmomentum}{%
+  \Delta p = F_{\mathrm{block}} \cdot \Delta t
+}
+
+% ブロック脚の地面反力（簡易モデル）
+\newcommand{\blocklegforce}{%
+  F_{\mathrm{block}} \approx 2 \sim 3 \times m \g
+}
+
+% 体幹回転による角運動量
+\newcommand{\angularmomentum}{%
+  L = I \omega
+}
+
+% 体幹回転のトルク
+\newcommand{\trunktorque}{%
+  \torquejoint = I \alpha = I \diff{\omega}{t}
+}
+
+% ====================================
+% 数式スニペット：最適化と偏微分
+% ====================================
+
+% 飛距離の微小変化（感度分析）
+\newcommand{\rangesensitivity}{%
+  \Delta R \approx \pdiff{R}{\vzero} \Delta \vzero + \pdiff{R}{\theta} \Delta \theta
+}
+
+% 速度に関する偏微分
+\newcommand{\rangepartialv}{%
+  \pdiff{R}{\vzero} = \frac{2\vzero}{\g} \sin(2\theta)
+}
+
+% 角度に関する偏微分
+\newcommand{\rangepartialtheta}{%
+  \pdiff{R}{\theta} = \frac{\vzero^2}{\g} \cdot 2\cos(2\theta)
+}
+
+% ====================================
+% 環境のカスタマイズ
+% ====================================
+
+% キネティック解説用のボックス（tcolorbox使用時）
+% \usepackage{tcolorbox} が必要
+% \newenvironment{kineticbox}[1][キネティック解説]{%
+%   \begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=#1]
+% }{%
+%   \end{tcolorbox}
+% }
+
+% 数式ブロック（equation環境のショートカット）
+\newenvironment{eqnblock}[1][]{%
+  \begin{equation}
+  \label{#1}
+}{%
+  \end{equation}
+}
+
+% ====================================
+% その他の便利マクロ
+% ====================================
+
+% 強調（物理用語）
+\newcommand{\term}[1]{\textbf{#1}}                   % 用語を太字に
+
+% 変数の定義（説明付き）
+% 使用例: \defvar{v_0}{初速度}{m/s}
+\newcommand{\defvar}[3]{%
+  $#1$：#2 [\si{#3}]
+}
+
+% 数値例のフォーマット
+% 使用例: \numex{v_0}{30}{m/s}
+\newcommand{\numex}[3]{%
+  $#1 = \SI{#2}{#3}$
+}
+
+% ====================================
+% 使用例
+% ====================================
+% \rangeformulaFull                  % 基本式を挿入
+% \velocitydecompositionScalar       % 速度分解式を挿入
+% \javelinenergyExample              % エネルギー計算例を挿入
+%
+% 本文中での使用:
+%   リリース速度 $\vrelease$ は、助走速度 $\vrun$、腕振り速度 $\varm$、
+%   体幹回転速度 $\vrot$ の合成である：
+%   \[
+%     \velocitydecomposition
+%   \]
+%
+% 単位の使用:
+%   選手の助走速度は \SI{8}{\mps}、最終的な初速度は \SI{30}{\mps} である。
+
+% ====================================
+% End of macros.tex
+% ====================================

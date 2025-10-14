@@ -1,0 +1,107 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "LaTeX: Build PDF (latexmk)",
+      "type": "shell",
+      "command": "latexmk",
+      "args": [
+        "-lualatex",
+        "-shell-escape",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-outdir=build",
+        "src/manuscript.tex"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": [
+        "$latex"
+      ]
+    },
+    {
+      "label": "Quarto: Render HTML",
+      "type": "shell",
+      "command": "quarto",
+      "args": ["render", "--to", "html"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Quarto: Render PDF",
+      "type": "shell",
+      "command": "quarto",
+      "args": ["render", "--to", "pdf"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Quarto: Preview",
+      "type": "shell",
+      "command": "quarto",
+      "args": ["preview"],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      },
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "Make: Build All",
+      "type": "shell",
+      "command": "make",
+      "args": ["all"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Make: Render Manga Pages",
+      "type": "shell",
+      "command": "make",
+      "args": ["pages"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Make: Clean Build",
+      "type": "shell",
+      "command": "make",
+      "args": ["clean"],
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Blender: Open Scene",
+      "type": "shell",
+      "command": "blender",
+      "args": ["${file}"],
+      "group": "none",
+      "problemMatcher": []
+    },
+    {
+      "label": "Krita: Open Current File",
+      "type": "shell",
+      "command": "krita",
+      "args": ["${file}"],
+      "group": "none",
+      "problemMatcher": []
+    }
+  ]
+}

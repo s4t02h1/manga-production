@@ -1,0 +1,15 @@
+{
+  "recommendations": [
+    "James-Yu.latex-workshop",
+    "quarto.quarto",
+    "yzhang.markdown-all-in-one",
+    "DavidAnson.vscode-markdownlint",
+    "streetsidesoftware.code-spell-checker",
+    "eamodio.gitlens",
+    "redhat.vscode-yaml",
+    "blender.blender-development",
+    "ms-python.python",
+    "ms-toolsai.jupyter",
+    "tomoki1207.pdf"
+  ]
+}

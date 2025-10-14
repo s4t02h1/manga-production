@@ -1,0 +1,89 @@
+project:
+  type: book
+  output-dir: _site
+
+lang: ja
+
+book:
+  title: "やり投げ青春譚（仮）"
+  subtitle: "物理と情熱の軌跡"
+  author:
+    - name: "著者名"
+      affiliation: "所属機関"
+  date: "2025-10-15"
+  
+  chapters:
+    - index.qmd
+    
+    - part: "本編"
+      chapters:
+        - src/chapters/01_prologue.qmd
+    
+    - part: "ストーリー設定"
+      chapters:
+        - story/00_outline.md
+        - story/02_plot.md
+        - story/04_memo.md
+    
+    - part: "シーン詳細"
+      chapters:
+        - scenes/01-001_opening.md
+    
+    - part: "技術資料"
+      chapters:
+        - src/chapters/art_pipeline.qmd
+        - src/chapters/blender_workflow.qmd
+
+bibliography: refs/references.bib
+csl: ieee.csl
+
+format:
+  html:
+    theme:
+      light: flatly
+      dark: darkly
+    toc: true
+    toc-depth: 3
+    toc-title: "目次"
+    number-sections: true
+    number-depth: 3
+    code-fold: true
+    code-tools: true
+    html-math-method: mathjax
+    lang: ja
+    
+  pdf:
+    documentclass: jlreq
+    classoption:
+      - paper=a5
+      - fontsize=10pt
+      - line_length=38zw
+      - number_of_lines=38
+      - twoside
+    pdf-engine: lualatex
+    keep-tex: true
+    include-in-header:
+      text: |
+        \usepackage{luatexja}
+        \usepackage{luatexja-fontspec}
+        \usepackage{amsmath}
+        \usepackage{physics}
+        \usepackage{siunitx}
+        \setmainfont{Noto Serif}
+        \setsansfont{Noto Sans}
+        \setmonofont{Noto Sans Mono}
+        \setmainjfont{Noto Serif CJK JP}
+        \setsansjfont{Noto Sans CJK JP}
+        \sisetup{detect-all, per-mode=symbol}
+    toc: true
+    toc-depth: 3
+    toc-title: "目次"
+    number-sections: true
+    highlight-style: github
+    lang: ja
+    
+execute:
+  freeze: auto
+  cache: true
+
+jupyter: python3

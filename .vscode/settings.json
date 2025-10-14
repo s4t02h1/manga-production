@@ -1,0 +1,130 @@
+{
+  // 漫画制作環境設定
+  "files.associations": {
+    "*.qmd": "markdown",
+    "*.bib": "bibtex"
+  },
+  "files.exclude": {
+    "**/.git": true,
+    "**/build": false,
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  },
+  "search.exclude": {
+    "**/build": true,
+    "**/.git": true,
+    "**/art/renders": true
+  },
+  
+  // Markdown/Quarto設定
+  "markdown.preview.breaks": true,
+  "markdown.preview.typographer": true,
+  "markdown.math.enabled": true,
+  "markdown.preview.fontFamily": "Yu Gothic UI, Meiryo, -apple-system, BlinkMacSystemFont",
+  "markdown.preview.fontSize": 14,
+  "markdown.preview.lineHeight": 1.8,
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "other": "on",
+      "comments": "off",
+      "strings": "off"
+    },
+    "editor.fontSize": 14,
+    "editor.lineHeight": 28,
+    "editor.fontFamily": "'Consolas', 'Yu Gothic UI', 'Meiryo', monospace"
+  },
+  
+  // Zen Mode設定
+  "zenMode.fullScreen": true,
+  "zenMode.centerLayout": true,
+  "zenMode.hideLineNumbers": false,
+  "zenMode.hideTabs": false,
+  "zenMode.restore": true,
+  
+  // LaTeX設定
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.recipe.default": "latexmk (lualatex)",
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (lualatex)",
+      "tools": ["latexmk_lualatex"]
+    },
+    {
+      "name": "lualatex × 2",
+      "tools": ["lualatex", "lualatex"]
+    }
+  ],
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk_lualatex",
+      "command": "latexmk",
+      "args": [
+        "-lualatex",
+        "-shell-escape",
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-outdir=build",
+        "%DOC%"
+      ],
+      "env": {}
+    },
+    {
+      "name": "lualatex",
+      "command": "lualatex",
+      "args": [
+        "-synctex=1",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-shell-escape",
+        "-output-directory=build",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.outDir": "build",
+  "latex-workshop.view.pdf.viewer": "tab",
+  
+  // Python設定（自動化スクリプト用）
+  "python.linting.enabled": true,
+  "python.linting.pylintEnabled": true,
+  "python.formatting.provider": "black",
+  
+  // YAML設定
+  "yaml.schemas": {
+    "./story/schema.json": "story/*.yaml"
+  },
+  
+  // Markdownlint設定
+  "markdownlint.config": {
+    "default": true,
+    "MD013": false,
+    "MD033": false,
+    "MD041": false
+  },
+  
+  // Code Spell Checker設定
+  "cSpell.language": "en,ja",
+  "cSpell.enableFiletypes": [
+    "markdown",
+    "latex",
+    "yaml"
+  ],
+  
+  // Diff設定
+  "diffEditor.ignoreTrimWhitespace": false,
+  "diffEditor.renderSideBySide": true,
+  "diffEditor.wordWrap": "on",
+  "scm.diffDecorations": "all",
+  "scm.diffDecorationsGutterWidth": 4,
+  
+  // Git設定
+  "git.ignoreLimitWarning": true,
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/art/renders/**": true
+  }
+}

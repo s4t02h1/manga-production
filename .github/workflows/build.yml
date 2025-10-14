@@ -1,0 +1,212 @@
+name: Build Documentation
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+# GitHub Pages にデプロイするための権限設定
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        lfs: true
+    
+    - name: Checkout LFS objects
+      run: git lfs pull
+    
+    - name: Setup Quarto
+      uses: quarto-dev/quarto-actions/setup@v2
+      with:
+        version: '1.4.550'
+    
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install jupyter matplotlib numpy pyyaml
+    
+    - name: Setup TinyTeX for PDF
+      uses: r-lib/actions/setup-tinytex@v2
+    
+    - name: Install Japanese fonts and LaTeX packages
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra
+        tlmgr update --self
+        # Japanese support
+        tlmgr install collection-langjapanese
+        tlmgr install luatexja
+        tlmgr install jlreq
+        tlmgr install bxjscls
+        tlmgr install pxjahyper
+        # Math and science packages
+        tlmgr install amsmath
+        tlmgr install physics
+        tlmgr install siunitx
+        # Tables and formatting
+        tlmgr install booktabs
+        tlmgr install multirow
+        tlmgr install longtable
+        tlmgr install array
+        # Graphics and diagrams
+        tlmgr install tikz
+        tlmgr install pgf
+        tlmgr install pgfplots
+        # Hyperlinks and references
+        tlmgr install hyperref
+        tlmgr install cleveref
+        tlmgr install cite
+        # Fonts
+        tlmgr install fontspec
+        tlmgr install unicode-math
+        # Utilities
+        tlmgr install latexmk
+        tlmgr install fancyhdr
+        tlmgr install geometry
+        tlmgr install xcolor
+        tlmgr install graphicx
+        tlmgr install caption
+        # Additional dependencies
+        tlmgr install etoolbox
+        tlmgr install xkeyval
+        tlmgr install filehook
+        tlmgr install everyshi
+        tlmgr install plautopatch
+    
+    - name: Build LaTeX manuscript
+      run: |
+        mkdir -p build
+        cd src
+        latexmk -lualatex \
+          -shell-escape \
+          -synctex=1 \
+          -interaction=nonstopmode \
+          -file-line-error \
+          -outdir=../build \
+          manuscript.tex || echo "LaTeX build encountered warnings"
+      continue-on-error: false
+    
+    - name: Check LaTeX build output
+      run: |
+        if [ -f build/manuscript.pdf ]; then
+          echo "✅ LaTeX PDF successfully generated"
+          ls -lh build/manuscript.pdf
+        else
+          echo "❌ LaTeX PDF generation failed"
+          cat build/manuscript.log || echo "No log file found"
+          exit 1
+        fi
+    
+    - name: Render Quarto HTML
+      run: |
+        quarto render --to html
+    
+    - name: Render Quarto PDF
+      run: |
+        quarto render --to pdf
+      continue-on-error: true
+    
+    - name: Organize output files
+      run: |
+        mkdir -p outputs
+        # LaTeX PDF
+        if [ -f build/manuscript.pdf ]; then
+          cp build/manuscript.pdf outputs/manuscript.pdf
+        fi
+        # Quarto HTML (copy _site directory)
+        if [ -d _site ]; then
+          cp -r _site outputs/quarto-html
+          cd outputs/quarto-html
+          zip -r ../quarto-html.zip .
+          cd ../..
+        fi
+        # Quarto PDF
+        if [ -f _site/*.pdf ]; then
+          cp _site/*.pdf outputs/quarto-book.pdf 2>/dev/null || true
+        fi
+        echo "=== Build Outputs ==="
+        ls -lh outputs/
+    
+    - name: Upload LaTeX manuscript
+      uses: actions/upload-artifact@v4
+      with:
+        name: latex-manuscript
+        path: outputs/manuscript.pdf
+        if-no-files-found: error
+        retention-days: 30
+    
+    - name: Upload Quarto HTML
+      uses: actions/upload-artifact@v4
+      with:
+        name: quarto-html
+        path: outputs/quarto-html.zip
+        if-no-files-found: warn
+        retention-days: 30
+    
+    - name: Upload Quarto PDF
+      uses: actions/upload-artifact@v4
+      with:
+        name: quarto-pdf
+        path: outputs/quarto-book.pdf
+        if-no-files-found: warn
+        retention-days: 30
+    
+    - name: Upload all outputs
+      uses: actions/upload-artifact@v4
+      with:
+        name: all-outputs
+        path: outputs/
+        if-no-files-found: error
+        retention-days: 30
+    
+    - name: Build summary
+      run: |
+        echo "## 📊 Build Summary" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### ✅ Successfully Generated Files" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        if [ -f outputs/manuscript.pdf ]; then
+          SIZE=$(du -h outputs/manuscript.pdf | cut -f1)
+          echo "- **LaTeX Manuscript PDF**: \`$SIZE\`" >> $GITHUB_STEP_SUMMARY
+        fi
+        if [ -f outputs/quarto-html.zip ]; then
+          SIZE=$(du -h outputs/quarto-html.zip | cut -f1)
+          echo "- **Quarto HTML Book**: \`$SIZE\` (zipped)" >> $GITHUB_STEP_SUMMARY
+        fi
+        if [ -f outputs/quarto-book.pdf ]; then
+          SIZE=$(du -h outputs/quarto-book.pdf | cut -f1)
+          echo "- **Quarto PDF Book**: \`$SIZE\`" >> $GITHUB_STEP_SUMMARY
+        fi
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### 📦 Artifacts" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "All generated files are available as build artifacts." >> $GITHUB_STEP_SUMMARY
+        echo "Download them from the **Actions** tab → **Artifacts** section." >> $GITHUB_STEP_SUMMARY
+    
+    - name: Deploy to GitHub Pages (on main branch)
+      if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./_site
+        publish_branch: gh-pages
+        force_orphan: true
+        user_name: 'github-actions[bot]'
+        user_email: 'github-actions[bot]@users.noreply.github.com'
+        commit_message: 'Deploy Quarto site to GitHub Pages'

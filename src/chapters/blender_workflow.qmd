@@ -1,0 +1,130 @@
+---
+title: "Blenderワークフロー"
+format:
+  html:
+    code-fold: true
+  pdf: default
+---
+
+# Blenderワークフロー
+
+## キャラクターリグのセットアップ
+
+### 使用リグ
+
+- **Rigify**: Blender標準のリギングツール
+- カスタムリグも対応
+
+### リグの読み込み
+
+```python
+import bpy
+
+# キャラクターリグをAppend
+bpy.ops.wm.append(
+    filepath="//blender/rigs/character_rig.blend/Object/Character",
+    directory="//blender/rigs/character_rig.blend/Object/",
+    filename="Character"
+)
+```
+
+---
+
+## ポーズライブラリの作成
+
+### ポーズの保存
+
+1. キャラクターをポーズ
+2. Pose Mode → Pose → Add Pose to Library
+3. ポーズ名を入力（例: "running_01"）
+
+### ポーズの呼び出し
+
+```python
+import bpy
+
+# ポーズを適用
+bpy.ops.poselib.apply_pose(pose_index=0)
+```
+
+---
+
+## カメラアングル設定
+
+### アングル例
+
+| アングル | 用途 | カメラ高さ |
+|---------|------|-----------|
+| Eye Level | 標準 | 目の高さ |
+| Low Angle | 迫力 | 足元 |
+| High Angle | 俯瞰 | 頭上 |
+| Dutch Angle | 不安定 | 傾き |
+
+### Pythonでカメラ制御
+
+```python
+import bpy
+
+camera = bpy.data.objects['Camera']
+camera.location = (5, -5, 2)
+camera.rotation_euler = (1.1, 0, 0.8)
+```
+
+---
+
+## レンダリング設定
+
+### 推奨設定
+
+- **解像度**: 1920x1080 (16:9) または 1200x1600 (漫画原稿用)
+- **サンプル数**: 128-256
+- **出力形式**: PNG (透過対応)
+
+### バッチレンダリングスクリプト
+
+```python
+import bpy
+
+scenes = ["pose_01", "pose_02", "pose_03"]
+
+for scene_name in scenes:
+    bpy.context.scene.render.filepath = f"//renders/{scene_name}.png"
+    bpy.ops.render.render(write_still=True)
+```
+
+---
+
+## ライティング
+
+### 3点照明
+
+1. **Key Light**: メインライト（前方45度）
+2. **Fill Light**: 補助光（反対側）
+3. **Rim Light**: 輪郭光（背後）
+
+---
+
+## エクスポート
+
+### FBXエクスポート
+
+```python
+import bpy
+
+bpy.ops.export_scene.fbx(
+    filepath="//exports/character.fbx",
+    use_selection=True,
+    add_leaf_bones=False
+)
+```
+
+---
+
+## 参考リンク
+
+- [Blender Rigify Documentation](https://docs.blender.org/manual/en/latest/addons/rigging/rigify/)
+- [Camera Angles in Comics](https://scottmccloud.com/)
+
+---
+
+*最終更新: 2025-10-15*
